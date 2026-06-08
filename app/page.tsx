@@ -1,182 +1,144 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
 
   return (
-    <main className="bg-black text-white overflow-x-hidden">
+    <main className="bg-black text-white">
 
-      {/* NAVBAR */}
-      <nav className="fixed top-0 left-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
-        <div className="max-w-6xl mx-auto px-5 md:px-8 py-4 flex justify-between items-center">
+      {/* NAVBAR (RESTORED ORIGINAL STRUCTURE) */}
+      <nav className="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+        <div className="max-w-6xl mx-auto px-5 py-4 flex justify-between items-center">
 
-          <h2 className="text-white text-lg font-semibold tracking-widest">
+          <h1 className="font-bold tracking-widest">
             AV STUDIO
-          </h2>
+          </h1>
 
-          {/* DESKTOP MENU */}
-          <div className="hidden md:flex gap-10 text-xs uppercase tracking-[3px] text-zinc-400">
-            <a className="hover:text-[#FFE46A] transition" href="#">Inicio</a>
-            <a className="hover:text-[#FFE46A] transition" href="#">Servicios</a>
-            <a className="hover:text-[#FFE46A] transition" href="#">Portfolio</a>
-            <a className="hover:text-[#FFE46A] transition" href="#">Contacto</a>
+          <div className="hidden md:flex gap-8 text-xs uppercase text-zinc-400 items-center">
+
+            <a href="#home">Inicio</a>
+            <a href="#services">Servicios</a>
+            <a href="#portfolio">Portafolio</a>
+            <a href="#testimonials">Testimonios</a>
+
+            {/* MÁS DROPDOWN */}
+            <div className="relative">
+
+              <button
+                onClick={() => setMoreOpen(!moreOpen)}
+                className="hover:text-[#FFE46A]"
+              >
+                Más ▾
+              </button>
+
+              {moreOpen && (
+                <div className="absolute top-8 right-0 bg-[#111] border border-white/10 rounded-xl p-4 flex flex-col gap-3 text-sm w-44">
+
+                  <a href="#about">Conócenos</a>
+                  <a href="#learn">Aprende</a>
+                  <a href="#courses">Cursos</a>
+                  <a href="#contact">Contáctanos</a>
+
+                </div>
+              )}
+
+            </div>
+
           </div>
-
-          {/* MOBILE BUTTON */}
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden text-white text-2xl"
-          >
-            ☰
-          </button>
 
         </div>
       </nav>
 
-      {/* MOBILE MENU */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ duration: 0.4, ease: "easeInOut" }}
-            className="fixed top-0 right-0 w-full h-full bg-black z-50 flex flex-col items-center justify-center gap-10 text-xl uppercase tracking-[4px]"
-          >
+      {/* HERO (RESTORED CLEAN VERSION) */}
+      <section id="home" className="min-h-screen flex items-center pt-28">
 
-            <button
-              onClick={() => setMenuOpen(false)}
-              className="absolute top-6 right-6 text-2xl"
-            >
-              ✕
-            </button>
+        <div className="max-w-6xl mx-auto px-5 md:px-8 grid md:grid-cols-2 gap-10 items-center">
 
-            <a onClick={() => setMenuOpen(false)} href="#">Inicio</a>
-            <a onClick={() => setMenuOpen(false)} href="#">Servicios</a>
-            <a onClick={() => setMenuOpen(false)} href="#">Portfolio</a>
-            <a onClick={() => setMenuOpen(false)} href="#">Contacto</a>
+          <div>
 
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <p className="text-[#FFE46A] uppercase tracking-[5px] text-xs mb-5">
+              Branding · Fotografía · Web
+            </p>
 
-      {/* HERO */}
-      <section className="min-h-screen flex items-center pt-28">
-        <div className="max-w-6xl mx-auto px-5 md:px-8">
+            <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-6">
+              Construimos marcas
+              <br />
+              con identidad real
+            </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="uppercase tracking-[6px] text-[#FFE46A] mb-5 text-xs md:text-sm"
-          >
-            Branding · Fotografía · Diseño Web
-          </motion.p>
+            <p className="text-zinc-400 mb-8">
+              Diseño estratégico y contenido visual para marcas que quieren crecer.
+            </p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="text-4xl sm:text-5xl md:text-7xl font-bold leading-[1.05] mb-6"
-          >
-            Estudio creativo
-            <br />
-            para marcas reales
-          </motion.h1>
+            {/* HERO BUTTONS (SIN WHATSAPP) */}
+            <div className="flex gap-3 flex-wrap">
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-2xl text-sm md:text-lg text-zinc-400 mb-8"
-          >
-            Construimos identidad visual, estrategia y contenido para marcas que quieren posicionarse con intención.
-          </motion.p>
+              <a href="#services" className="border px-5 py-2 rounded-full">
+                Servicios
+              </a>
 
-          <div className="flex flex-col sm:flex-row gap-3">
+              <a href="#portfolio" className="border px-5 py-2 rounded-full">
+                Portafolio
+              </a>
 
-            <a
-              href="https://wa.me/000000000"
-              className="bg-[#FFE46A] text-black px-7 py-3 rounded-full font-semibold hover:scale-105 transition text-center"
-            >
-              Solicitar presupuesto
-            </a>
+              <a href="#testimonials" className="border px-5 py-2 rounded-full">
+                Testimonios
+              </a>
 
-            <a
-              href="#"
-              className="border border-[#FFE46A] text-[#FFE46A] px-7 py-3 rounded-full hover:scale-105 transition text-center"
-            >
-              Briefing
-            </a>
+            </div>
 
           </div>
 
+          <div className="aspect-video bg-[#111] rounded-xl flex items-center justify-center text-zinc-500">
+            Video de presentación
+          </div>
+
         </div>
-      </section>
-
-      {/* ABOUT */}
-      <section className="py-24 md:py-28 bg-[#111111]">
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="max-w-4xl mx-auto px-5 md:px-8 text-center"
-        >
-
-          <p className="text-[#FFE46A] uppercase tracking-[6px] mb-5 text-xs">
-            Estudio creativo
-          </p>
-
-          <h2 className="text-3xl md:text-5xl font-semibold mb-6">
-            Diseño con intención,
-            no con decoración.
-          </h2>
-
-          <p className="text-zinc-400">
-            Transformamos ideas en sistemas visuales claros, coherentes y funcionales.
-          </p>
-
-        </motion.div>
 
       </section>
 
       {/* SERVICES */}
-      <section className="py-24 md:py-28 bg-black">
+      <section id="services" className="py-24">
 
         <div className="max-w-6xl mx-auto px-5 md:px-8">
 
-          <h2 className="text-3xl md:text-5xl font-semibold text-center mb-14">
+          <h2 className="text-4xl font-bold mb-10">
             Servicios
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-3 gap-6">
 
-            {[
-              { t: "Branding", d: "Identidad visual y estrategia de marca." },
-              { t: "Fotografía", d: "Contenido visual para marcas reales." },
-              { t: "Diseño Web", d: "Webs rápidas y enfocadas en conversión." }
-            ].map((item, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="bg-[#111111] p-7 rounded-xl border border-white/10 hover:border-[#FFE46A] transition"
-              >
-                <h3 className="text-lg font-semibold mb-2">
-                  {item.t}
-                </h3>
-                <p className="text-zinc-400 text-sm">
-                  {item.d}
-                </p>
-              </motion.div>
-            ))}
+            <div className="bg-[#111] rounded-xl overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1557804506-669a67965ba0"
+                className="h-44 w-full object-cover"
+              />
+              <div className="p-5">
+                <h3 className="text-[#FFE46A]">Redes sociales</h3>
+              </div>
+            </div>
+
+            <div className="bg-[#111] rounded-xl overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1504674900247-0877df9cc836"
+                className="h-44 w-full object-cover"
+              />
+              <div className="p-5">
+                <h3 className="text-[#FFE46A]">Fotografía</h3>
+              </div>
+            </div>
+
+            <div className="bg-[#111] rounded-xl overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085"
+                className="h-44 w-full object-cover"
+              />
+              <div className="p-5">
+                <h3 className="text-[#FFE46A]">Diseño web</h3>
+              </div>
+            </div>
 
           </div>
 
@@ -185,75 +147,45 @@ export default function Home() {
       </section>
 
       {/* PORTFOLIO */}
-      <section className="py-24 md:py-28 bg-[#111111]">
+      <section id="portfolio" className="py-24 bg-[#111]">
+        <div className="max-w-6xl mx-auto px-5">
+          <h2 className="text-4xl font-bold">Portafolio</h2>
+        </div>
+      </section>
 
-        <div className="max-w-6xl mx-auto px-5 md:px-8">
+      {/* TESTIMONIALS */}
+      <section id="testimonials" className="py-24">
+        <div className="max-w-6xl mx-auto px-5">
+          <h2 className="text-4xl font-bold">Testimonios</h2>
+        </div>
+      </section>
 
-          <h2 className="text-3xl md:text-5xl font-semibold text-center mb-14">
-            Portfolio
-          </h2>
+      {/* FOOTER */}
+      <footer id="contact" className="border-t border-white/10 py-20">
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="max-w-6xl mx-auto px-5 text-center">
 
-            {[
-              "https://images.unsplash.com/photo-1526481280695-3c687fd5432c",
-              "https://images.unsplash.com/photo-1521737604893-d14cc237f11d",
-              "https://images.unsplash.com/photo-1498050108023-c5249f4df085"
-            ].map((img, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="group overflow-hidden rounded-xl relative"
-              >
-                <img
-                  src={img}
-                  className="w-full h-[260px] md:h-[320px] object-cover group-hover:scale-110 transition duration-500"
-                />
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-end p-5">
-                  <p className="text-white text-sm">
-                    Proyecto {i + 1}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
+          <p className="italic text-zinc-400 mb-10">
+            “El diseño no es cómo se ve, es cómo funciona.”
+          </p>
 
+          <div className="space-y-2 text-sm text-zinc-400">
+            <p>infooavstudio@gmail.com</p>
+            <p>+34 667 310 719</p>
+            <p>@avstudio.vlc</p>
           </div>
 
         </div>
 
-      </section>
+      </footer>
 
-      {/* CONTACTO */}
-      <section className="py-24 md:py-28 bg-black">
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="max-w-4xl mx-auto px-5 md:px-8 text-center"
-        >
-
-          <h2 className="text-3xl md:text-5xl font-semibold mb-5">
-            ¿Trabajamos juntos?
-          </h2>
-
-          <p className="text-zinc-400 mb-8">
-            Cuéntanos tu proyecto y te respondemos con una propuesta clara.
-          </p>
-
-          <a
-            href="mailto:contacto@avstudio.com"
-            className="bg-[#FFE46A] text-black px-8 py-3 rounded-full font-semibold hover:scale-105 transition"
-          >
-            Contactar
-          </a>
-
-        </motion.div>
-
-      </section>
+      {/* ONLY WHATSAPP FLOAT BUTTON (UNCHANGED STYLE) */}
+      <a
+        href="https://wa.me/34667310719"
+        className="fixed bottom-6 right-6 bg-[#25D366] w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition"
+      >
+        📩
+      </a>
 
     </main>
   );
